@@ -1,0 +1,105 @@
+{
+  "avg_completeness": 1.0,
+  "runs": [
+    {
+      "id": 1,
+      "question": "What is the highway fuel economy of the Apex Aura Sedan?",
+      "ai_response": "The Apex\u202fAura Sedan achieves **37\u202fMPG on the highway**.  \n\n[SOURCE: fleet_catalog/sedan_models.md]",
+      "latency_seconds": 7.13,
+      "completeness_score": 1.0,
+      "details": {
+        "facts_checked": [
+          {
+            "fact": "37 MPG Highway",
+            "captured": true
+          },
+          {
+            "fact": "Apex Aura",
+            "captured": true
+          }
+        ],
+        "completeness_score": 1.0
+      }
+    },
+    {
+      "id": 2,
+      "question": "What is the driving range of the VoltZen Pure EV on a full charge?",
+      "ai_response": "The VoltZen\u202fPure\u202fEV has a target driving range of **310\u202fmiles on a full charge**.  \n\n[SOURCE: fleet_catalog/electric_models.md]",
+      "latency_seconds": 2.95,
+      "completeness_score": 1.0,
+      "details": {
+        "facts_checked": [
+          {
+            "fact": "310 miles",
+            "captured": true
+          },
+          {
+            "fact": "VoltZen Pure EV",
+            "captured": true
+          }
+        ],
+        "completeness_score": 1.0
+      }
+    },
+    {
+      "id": 3,
+      "question": "What is the rear cargo capacity of the EcoPulse H2 Hybrid?",
+      "ai_response": "The EcoPulse\u202fH2 Hybrid offers **22.5\u202fcubic feet of rear cargo space** with an adjustable load floor.  \n\n[SOURCE: fleet_catalog/hybrid_models.md]",
+      "latency_seconds": 3.08,
+      "completeness_score": 1.0,
+      "details": {
+        "facts_checked": [
+          {
+            "fact": "22.5 cubic feet",
+            "captured": true
+          },
+          {
+            "fact": "EcoPulse H2",
+            "captured": true
+          }
+        ],
+        "completeness_score": 1.0
+      }
+    },
+    {
+      "id": 4,
+      "question": "What is the EV Federal Tax Credit rebate and which IRS form is required?",
+      "ai_response": "The EV Federal Tax Credit offers a point\u2011of\u2011sale rebate of up to **$7,500** for qualifying electric vehicles. To receive the credit, customers must complete **IRS Form\u202f15400** at the time of sale.  \n\n[SOURCE: sales_and_finance/discounts.md]",
+      "latency_seconds": 3.47,
+      "completeness_score": 1.0,
+      "details": {
+        "facts_checked": [
+          {
+            "fact": "$7,500",
+            "captured": true
+          },
+          {
+            "fact": "IRS Form 15400",
+            "captured": true
+          }
+        ],
+        "completeness_score": 1.0
+      }
+    },
+    {
+      "id": 5,
+      "question": "How often should AWD vehicles have their tires rotated?",
+      "ai_response": "Tires on AWD vehicles should be rotated every **5,000 miles** to prevent drivetrain stress from uneven tire circumferences.  \n\n[SOURCE: service_and_warranty/maintenance_schedule.md]",
+      "latency_seconds": 2.07,
+      "completeness_score": 1.0,
+      "details": {
+        "facts_checked": [
+          {
+            "fact": "5,000 miles",
+            "captured": true
+          },
+          {
+            "fact": "AWD",
+            "captured": true
+          }
+        ],
+        "completeness_score": 1.0
+      }
+    }
+  ]
+}
