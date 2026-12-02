@@ -112,5 +112,6 @@ The primary factor lowering the metric down to 68.6% average completeness score.
 
 ## Hugging face deployment
 
-- `app.py` is the Hugging Face Spaces entrypoint (with an early guarded `import spaces` before `torch`/`sentence-transformers` to prevent ZeroGPU CUDA initialization errors).
 - Upload `app.py`, `answer.ipynb`, `requirements.txt`, and `vehicle_knowledge_base/`, and set `GROQ_API_KEY` in Space Secrets (`vector_db/` is built automatically on startup).
+
+- link : https://manee-sha12-vehicle-rag-app.hf.space
