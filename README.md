@@ -28,8 +28,16 @@ create a file named .env in the root directory and add your key inside:
 GROQ_API_KEY=your_groq_api_key
 
 ## How to run
-1. open answer.ipynb and run all cells.
-2. Run the automated evaluation harness.
-     uv run evaluate.py
-3. Launch the user interface.
-     uv run main.py
+1. (Optional) Open `answer.ipynb` and run all cells to test interactively.
+2. Run the automated evaluation harness:
+   ```powershell
+   uv run evaluate.py
+   ```
+   *(or `.venv\Scripts\python.exe evaluate.py`)*
+3. Launch the Gradio user interface:
+   ```powershell
+   uv run app.py
+   ```
+   *(or `.venv\Scripts\python.exe app.py`)*
+
+Set `GROQ_API_KEY` in your Space **Settings → Variables and secrets** (do not upload `.env`). You do not need to upload `vector_db/` as `answer.ipynb` builds/rebuilds it automatically on startup.
