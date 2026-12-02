@@ -13,17 +13,11 @@ This is developed to reduce communication friction between dealership operations
 
   ## 2. Tech Stack
  Document loader = langchain DirectoryLoader
- 
  Text Splitting = RecursiveCharacterTextSplitter
- 
  Embeddings = sentence-transformers/all-MiniLM-L6-v2(HuggingFace)
- 
  Vector DB = ChromaDB
- 
  LLM = Groq - openai/gpt-oss-20b
- 
  UI - Gradio ChatInterface
- 
  Evaluation - custom python script 
 
 ## 3. Stage 1 - Document Ingestion
@@ -40,7 +34,9 @@ Documents are split using:
 - chunk size = 900 characters
 - overlap = 200 characters
 
-Outcome : 59 text chunks created.
+Metadata headers (`Document Title`, `Category`, `Source File`) are prepended to every chunk **after** splitting to prevent header-only chunks and keep full document context in each chunk.
+
+Outcome : 45 text chunks created.
 
 ## 5.  Stage 3 - Embeddings & Vector store
 
@@ -51,17 +47,17 @@ Vector database = ChromaDB
 
 Features:
 - Stores embeddings + metadata
-- Avoid recomputation using persistence
-- Loads existing DB if available
+- Avoids recomputation using persistence
+- Loads existing DB if available, and automatically resets/rebuilds it if missing, empty, or if the chunk count mismatches (`count() != len(chunks)`)
 
-Outcome : 59 Vectors in database.
+Outcome : 45 Vectors in database.
 
 ## 6. Stage 4 - Routing & Retrieval System
 
 This implements a Domain-specific tool calling architecture using Langchain @tool decorators. This ensures the LLM agent explicity orhestrates its own data retrieval by selecting the exact database slice needed for the user's intent.
 
 Core Retrieval Mechanism
-- Metadata-filtered isolation(retrieve_from_domain) : A parameterized lookup function executes a target vector search(k=3)using chromaDB metadata filters.
+- Metadata-filtered isolation(retrieve_from_domain) : A parameterized lookup function executes a target vector search (`k=5`, `SIMILARITY_THRESHOLD = 0.0`) using ChromaDB metadata filters (`filter={"category": category}`).
 
 - source tracking & citations : The retrieval layer structrally wraps each context block inside an explict string format, feeding verifiable citation paths directly to the LLM to eliminate hallucinations.
 
@@ -71,12 +67,13 @@ System Prompt - The model restricted to retrieved context only to avoid hallucin
 
 ## 8. Stage 6 - Gradio UI
 
-Multi-turn conversation support
-History-aware responses
+- Entrypoint: `app.py` (loads `answer.ipynb`)
+- Multi-turn conversation support with Gradio 6 content-block normalization (`_extract_text`)
+- History-aware responses
 
 ## 9. Evaluation Score
 
-"avg_completeness": 0.686
+- Baseline score recorded in `eval_results.json`: `"avg_completeness": 0.686` 
 
 ## 10. What worked well
 
@@ -109,4 +106,5 @@ The primary factor lowering the metric down to 68.6% average completeness score.
 
 ## Hugging face deployment
 
-link: https://manee-sha12-vehicle-rag-app.hf.space
+- `app.py` is the Hugging Face Spaces entrypoint (with an early guarded `import spaces` before `torch`/`sentence-transformers` to prevent ZeroGPU CUDA initialization errors).
+- Upload `app.py`, `answer.ipynb`, `requirements.txt`, and `vehicle_knowledge_base/`, and set `GROQ_API_KEY` in Space Secrets (`vector_db/` is built automatically on startup).
